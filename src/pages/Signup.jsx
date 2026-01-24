@@ -14,7 +14,8 @@ export default function Signup() {
       await apiRequest("/signup/", "POST", { username, password });
       navigate("/login");
     } catch (err) {
-      alert("Signup failed");
+      console.log("Signup error:", err);
+      alert(err?.message || "Signup failed");
     }
   }
 
