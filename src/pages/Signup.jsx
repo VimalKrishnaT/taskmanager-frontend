@@ -11,8 +11,10 @@ export default function Signup() {
   e.preventDefault();
 
   try {
-    await apiRequest("/signup/", "POST", { username, password });
+    const res = await apiRequest("/signup/", "POST", { username, password });
+    console.log("Signup success:", res);
     navigate("/login");
+
   } catch (err) {
     console.log("Signup error:", err);
 

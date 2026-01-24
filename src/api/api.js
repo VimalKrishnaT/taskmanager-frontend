@@ -1,22 +1,26 @@
 const BASE_URL = "https://django-task-manager-api.onrender.com/api";
 
 export async function apiRequest(endpoint, method = "GET", body = null, token = null) {
-  const headers = { "Content-Type": "application/json" };
+  const headers = {};
 
-  if (token) {
-    headers["Authorization"] = `Token ${token}`;
-  }
+  if (body) headers["Content-Type"] = "application/json";
+  if (token) headers["Authorization"] = `Token ${token}`;
 
-  const res = await fetch(BASE_URL + endpoint, {
+  const response = await fetch(BASE_URL + endpoint, {
     method,
     headers,
     body: body ? JSON.stringify(body) : null,
   });
 
-  const data = await res.json();
+  let data = null;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
+  }
 
-  if (!res.ok) {
-    throw data;
+  if (response.status >= 400) {
+    throw data || { error: "Request failed" };
   }
 
   return data;
