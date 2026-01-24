@@ -15,22 +15,20 @@ export default function Signup() {
   setLoading(true);
 
   try {
-    const res = await apiRequest("/signup/", "POST", { username, password });
-    console.log("Signup success:", res);
-    navigate("/login", { replace: true });
-  } catch (err) {
-    console.log("Signup error:", err);
+  await apiRequest("/signup/", "POST", { username, password });
+  window.location.href = "/login";
+} catch (err) {
+  console.log("Signup error:", err);
 
-    if (err?.error === "Username already exists") {
-      navigate("/login", { replace: true });
-      return;
-    }
-
-    alert(err?.error || "Signup failed");
-  } finally {
-    setLoading(false);
+  if (err?.message || err?.error) {
+    window.location.href = "/login";
+    return;
   }
+
+  alert("Signup failed");
 }
+}
+
 
 
   return (
