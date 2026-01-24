@@ -9,30 +9,29 @@ export default function Signup() {
   const navigate = useNavigate();
 
   async function handleSignup(e) {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (loading) return; // 🚫 block second submit
-    setLoading(true);
+  if (loading) return;
+  setLoading(true);
 
-    try {
-      const res = await apiRequest("/signup/", "POST", { username, password });
-      console.log("Signup success:", res);
+  try {
+    const res = await apiRequest("/signup/", "POST", { username, password });
+    console.log("Signup success:", res);
+    navigate("/login", { replace: true });
+  } catch (err) {
+    console.log("Signup error:", err);
 
-      navigate("/login", { replace: true }); // ✅ force redirect
-    } catch (err) {
-      console.log("Signup error:", err);
-
-      // 🔥 if user was already created, still go to login
-      if (err?.error === "Username already exists") {
-        navigate("/login", { replace: true });
-        return;
-      }
-
-      alert(err?.error || "Signup failed");
-    } finally {
-      setLoading(false);
+    if (err?.error === "Username already exists") {
+      navigate("/login", { replace: true });
+      return;
     }
+
+    alert(err?.error || "Signup failed");
+  } finally {
+    setLoading(false);
   }
+}
+
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center">
