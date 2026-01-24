@@ -5,29 +5,34 @@ import { apiRequest } from "../api/api";
 export default function Signup() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   async function handleSignup(e) {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    const res = await apiRequest("/signup/", "POST", { username, password });
-    console.log("Signup success:", res);
-    navigate("/login");
+    if (loading) return; // 🚫 block second submit
+    setLoading(true);
 
-  } catch (err) {
-    console.log("Signup error:", err);
+    try {
+      const res = await apiRequest("/signup/", "POST", { username, password });
+      console.log("Signup success:", res);
 
-    // 🔥 FIX: if user already exists, still go to login
-    if (err?.error === "Username already exists") {
-      navigate("/login");
-      return;
+      navigate("/login", { replace: true }); // ✅ force redirect
+    } catch (err) {
+      console.log("Signup error:", err);
+
+      // 🔥 if user was already created, still go to login
+      if (err?.error === "Username already exists") {
+        navigate("/login", { replace: true });
+        return;
+      }
+
+      alert(err?.error || "Signup failed");
+    } finally {
+      setLoading(false);
     }
-
-    alert(err?.error || "Signup failed");
   }
-}
-
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center">
@@ -40,6 +45,7 @@ export default function Signup() {
             placeholder="Username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
+            required
           />
 
           <input
@@ -48,10 +54,15 @@ export default function Signup() {
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            required
           />
 
-          <button className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">
-            Create account
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 disabled:opacity-50"
+          >
+            {loading ? "Creating..." : "Create account"}
           </button>
         </form>
       </div>
