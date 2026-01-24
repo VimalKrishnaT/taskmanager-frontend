@@ -8,16 +8,24 @@ export default function Signup() {
   const navigate = useNavigate();
 
   async function handleSignup(e) {
-    e.preventDefault();
+  e.preventDefault();
 
-    try {
-      await apiRequest("/signup/", "POST", { username, password });
+  try {
+    await apiRequest("/signup/", "POST", { username, password });
+    navigate("/login");
+  } catch (err) {
+    console.log("Signup error:", err);
+
+    // 🔥 FIX: if user already exists, still go to login
+    if (err?.error === "Username already exists") {
       navigate("/login");
-    } catch (err) {
-      console.log("Signup error:", err);
-      alert(err?.message || "Signup failed");
+      return;
     }
+
+    alert(err?.error || "Signup failed");
   }
+}
+
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center">
