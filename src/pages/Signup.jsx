@@ -9,19 +9,20 @@ export default function Signup() {
   const navigate = useNavigate();
 
   async function handleSignup(e) {
-    e.preventDefault();
-    setLoading(true);
+  e.preventDefault();
+  setLoading(true);
 
-    try {
-      await apiRequest("/signup/", "POST", { username, password });
-      alert("Account created. Please login.");
-      navigate("/login");
-    } catch (err) {
-      alert(err?.error || err?.message || "Signup failed");
-    } finally {
-      setLoading(false);
-    }
+  try {
+    const data = await apiRequest("/signup/", "POST", { username, password });
+    localStorage.setItem("token", data.token);
+    navigate("/"); // go straight to dashboard
+  } catch (err) {
+    alert(err?.error || err?.message || "Signup failed");
+  } finally {
+    setLoading(false);
   }
+}
+
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center">
