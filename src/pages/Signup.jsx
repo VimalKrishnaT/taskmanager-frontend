@@ -29,7 +29,7 @@ export default function Signup() {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center">
       <div className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-sm">
-        <h2 className="text-2xl font-bold mb-4 text-center">Signup</h2>
+        <h2 className="text-2xl font-bold mb-4 text-center">SIGNUP PAGE TEST 123</h2>
 
         <form onSubmit={handleSignup} className="space-y-3">
           <input
