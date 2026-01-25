@@ -10,23 +10,18 @@ export default function Signup() {
 
   async function handleSignup(e) {
   e.preventDefault();
-
-  if (loading) return;
-  setLoading(true);
+  console.log("SUBMIT CLICKED");
 
   try {
-  await apiRequest("/signup/", "POST", { username, password });
-  window.location.href = "/login";
-} catch (err) {
-  console.log("Signup error:", err);
-
-  if (err?.message || err?.error) {
-    window.location.href = "/login";
-    return;
+    const res = await apiRequest("/signup/", "POST", { username, password });
+    console.log("API SUCCESS:", res);
+  } catch (err) {
+    console.log("API ERROR:", err);
   }
 
-  alert("Signup failed");
-}
+  console.log("ABOUT TO REDIRECT");
+  alert("About to redirect to login");
+  window.location.href = "/login";
 }
 
 
